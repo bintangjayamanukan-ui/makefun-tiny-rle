@@ -16,7 +16,10 @@ long runs are never split: 10,000 Z's encode as `10000Z`.
 
 Verified against the kit's three public examples, including the
 100-line big case, plus synthetic edge cases (single letter, T=100,
-alternating letters, maximum-length runs).
+alternating letters, maximum-length runs). The regex does the whole
+job: the count line is stripped by the same replace that encodes
+each run, and since `.` never matches a newline, runs cannot leak
+from one line into the next.
 
 ## License
 
