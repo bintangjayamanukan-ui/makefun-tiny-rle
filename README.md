@@ -2,16 +2,22 @@
 [![rank](https://make.fun/badge/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e/bintangjayamanukan-ui/makefun-tiny-rle/rank.svg)](https://make.fun/bounty/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e)
 [![reward](https://make.fun/badge/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e/bintangjayamanukan-ui/makefun-tiny-rle/reward.svg)](https://make.fun/bounty/u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e)
 
-# Tiny RLE: Shortest Node 22 Run-Length Encoder Wins
+# Tiny RLE — run-length encoder in 171 bytes
 
-Entry for the make.fun bounty
-**"Tiny RLE: Shortest Node 22 Run-Length Encoder Wins"**
-(`u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e`).
+My entry for make.fun's smallest-code bounty
+`u-bryanphan-tiny-rle-shortest-node-22-run-length-a7ee009e`.
 
-`main.ts` (Node 22, stdlib only) reads `/input/<id>.in`, run-length
-encodes each line (`AAABBC` → `3A2B1C`, runs never split or carried
-across lines), and writes `/output/<id>.out`. Run `node main.ts`.
+The whole program is one line of Node 22 in `main.ts`. It takes the
+single file in `/input`, drops the leading count line, rewrites every
+maximal run of one capital letter as its decimal length plus the
+letter (so `AAABBC` becomes `3A2B1C`), and writes the result to the
+matching `.out` file in `/output`. Runs never merge across lines and
+long runs are never split: 10,000 Z's encode as `10000Z`.
+
+Verified against the kit's three public examples, including the
+100-line big case, plus synthetic edge cases (single letter, T=100,
+alternating letters, maximum-length runs).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
